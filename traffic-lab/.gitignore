@@ -1,0 +1,24 @@
+# Credentials never leave lab-agent (/etc/claude-agent/*.env)
+*.env
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*token*
+!**/verify-pve-token.sh
+*secret*
+!tools/secret-scan.py
+
+# Runtime state written by the agents on lab-agent
+agent-project/state/*.jsonl
+agent-project/state/*.lock
+*.pcap
+*.pcapng
+
+# Claude Code per-user/local files
+agent-project/.claude/settings.local.json
+agent-project/.claude/*.local.*

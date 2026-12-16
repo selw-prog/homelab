@@ -1,0 +1,22 @@
+# Expected state of the traffic-lab pool. Agents keep this in sync; lab-auditor diffs it against Proxmox.
+pool: traffic-lab
+node: pve
+guests:
+  - vmid: 101
+    name: lab-target
+    type: lxc
+    role: target
+    control_ip: 192.168.30.10
+    data_ip: 10.99.99.10
+    services: []        # planned: nginx (80/443, self-signed TLS), snmpd (v2c + v3)
+  - vmid: 102
+    name: lab-generator
+    type: lxc
+    role: generator
+    control_ip: 192.168.30.21
+    data_ip: 10.99.99.21
+    services: []        # planned: labtraffic CLI, SNMP trap receiver
+excluded:
+  - vmid: 103
+    name: lab-agent
+    reason: agent host; never managed by lab agents
