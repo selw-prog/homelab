@@ -2,7 +2,7 @@
 
 An isolated Proxmox lab that generates standard protocol traffic on request for NDR analysis, run by Claude Code agents on a dedicated VM (`lab-agent`).
 
-See [PLAN.md](PLAN.md) for the design, decisions and rollout phases.
+See [PLAN.md](PLAN.md) for the design, decisions and rollout phases, and [STATUS.md](STATUS.md) for current progress.
 
 ## Layout
 | Path | What it is | Where it runs |
